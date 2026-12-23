@@ -1,5 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
 @font-face {
 	font-family: "Grenette Pro";
@@ -29,19 +28,59 @@
 	font-style: italic;
 }
 
+/* The trial files draw accented letters without their accents, so the
+   unicode-range leaves those letters to the fallback font. */
+@font-face {
+	font-family: "GT Walsheim";
+	src: url("../../fonts/GT-Walsheim/GT-Walsheim-Regular-Trial.otf") format("opentype");
+	unicode-range: U+0000-00BF, U+2000-20CF;
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "GT Walsheim";
+	src: url("../../fonts/GT-Walsheim/GT-Walsheim-Regular-Oblique-Trial.otf") format("opentype");
+	unicode-range: U+0000-00BF, U+2000-20CF;
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "GT Walsheim";
+	src: url("../../fonts/GT-Walsheim/GT-Walsheim-Bold-Trial.otf") format("opentype");
+	unicode-range: U+0000-00BF, U+2000-20CF;
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "GT Walsheim";
+	src: url("../../fonts/GT-Walsheim/GT-Walsheim-Bold-Oblique-Trial.otf") format("opentype");
+	unicode-range: U+0000-00BF, U+2000-20CF;
+	font-weight: 700;
+	font-style: italic;
+	font-display: swap;
+}
+
 /* A centered text column, with sidenotes hanging into the right margin. On
    narrower screens the column slides left just enough to keep room for them. */
 :root {
 	--font-body: "Merriweather", Georgia, serif;
 	--font-header: "Grenette Pro", Georgia, serif;
+	--font-size-body: 1em;
 	--column-width: min(760px, 100vw - 248px);
 	--sidenote-width: clamp(160px, calc((100vw - var(--column-width)) / 2 - 48px), 300px);
 	--sidenote-gap: 40px;
 }
 
 body.theme-kiki {
-	--font-body: "Space Mono", monospace;
+	--font-body: "GT Walsheim", "Helvetica Neue", Arial, sans-serif;
 	--font-header: "MNKY Albert", serif;
+	--font-size-body: 1.1em;
 }
 
 * {
@@ -54,7 +93,7 @@ body.theme-kiki {
 body {
 	padding: 80px 24px;
 	font-family: var(--font-body);
-	font-size: 1em;
+	font-size: var(--font-size-body);
 	line-height: 1.7;
 	color: rgb(28, 28, 28);
 	background-color: #fff;
@@ -80,12 +119,12 @@ h2 {
 }
 
 .blog-post h1 {
-	font-size: 3em;
+	font-size: 3rem;
 	margin-bottom: 10px;
 }
 
 .blog-post h2 {
-	font-size: 1.6em;
+	font-size: 1.6rem;
 	margin: 30px 0 15px 0;
 }
 
@@ -196,7 +235,7 @@ mjx-container {
 	}
 
 	.blog-post h1 {
-		font-size: 2em;
+		font-size: 2rem;
 	}
 
 	.blog-post blockquote {

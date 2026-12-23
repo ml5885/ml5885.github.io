@@ -7,9 +7,9 @@
 }
 
 body.theme-kiki {
-	--font-body: "Space Mono", "Courier New", monospace;
+	--font-body: "GT Walsheim", "Helvetica Neue", Arial, sans-serif;
 	--font-display: "PP Cirka", Georgia, serif;	
-	--font-size-body: 16px;
+	--font-size-body: 19px;
 }
 
 /* Base */
@@ -258,7 +258,7 @@ h2 {
 	}
 
 	body.theme-kiki {
-		--font-size-body: 14px;
+		--font-size-body: 16px;
 	}
 
 	h1 {
